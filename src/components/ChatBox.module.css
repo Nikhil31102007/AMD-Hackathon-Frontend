@@ -1,0 +1,21 @@
+.container {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.scrollArea {
+  flex: 1;
+  overflow-y: auto;
+  padding-top: 3.5rem; /* this replaces pt-14 */
+}
+
+.scrollArea::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollArea {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}

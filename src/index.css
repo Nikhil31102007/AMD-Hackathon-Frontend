@@ -1,0 +1,125 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@layer base {
+  :root {
+    --background: 228 24% 7%;
+    --foreground: 210 20% 92%;
+
+    --card: 228 20% 11%;
+    --card-foreground: 210 20% 92%;
+
+    --popover: 228 20% 11%;
+    --popover-foreground: 210 20% 92%;
+
+    --primary: 185 100% 50%;
+    --primary-foreground: 228 24% 7%;
+
+    --secondary: 260 60% 60%;
+    --secondary-foreground: 210 20% 95%;
+
+    --muted: 228 15% 16%;
+    --muted-foreground: 215 15% 55%;
+
+    --accent: 260 60% 60%;
+    --accent-foreground: 210 20% 95%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 20% 95%;
+
+    --border: 228 15% 18%;
+    --input: 228 15% 18%;
+    --ring: 185 100% 50%;
+
+    --radius: 0.75rem;
+
+    --glass-bg: 228 20% 12% / 0.6;
+    --glass-border: 228 15% 25% / 0.3;
+
+    --gradient-primary: linear-gradient(
+      135deg,
+      hsl(185 100% 50%),
+      hsl(260 60% 60%)
+    );
+
+    --shadow-card: 0 8px 32px hsl(228 24% 4% / 0.4);
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html,
+  body {
+    height: 100%;
+  }
+
+  /* Hide GLOBAL scrollbar but keep scrolling */
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    display: none;
+  }
+
+  html {
+    scrollbar-width: none;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+  }
+
+  code, pre {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+@layer components {
+  .glass-card {
+    background: hsl(var(--glass-bg));
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid hsl(var(--glass-border));
+    box-shadow: var(--shadow-card);
+  }
+
+  .gradient-text {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .nav-link-underline {
+    @apply relative;
+  }
+
+  .nav-link-underline::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-full h-0.5 origin-bottom-right transition-transform duration-300 scale-x-0;
+    background: var(--gradient-primary);
+  }
+
+  .nav-link-underline:hover::after,
+  .nav-link-underline.active::after {
+    @apply origin-bottom-left scale-x-100;
+  }
+
+  .btn-primary-glow {
+    background: var(--gradient-primary);
+    color: hsl(var(--background));
+    font-weight: 600;
+    transition: all 0.3s ease;
+  }
+
+  .btn-primary-glow:hover {
+    transform: translateY(-2px);
+  }
+}
